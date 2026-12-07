@@ -22,6 +22,41 @@ ScholarFlow AI is an evidence-driven research automation application that transf
 
 The project focuses on the engineering problem of **traceability and reliability in LLM-generated academic synthesis**, rather than treating fluent generated text as verified research.
 
+## Application preview
+
+![ScholarFlow AI research workspace](screenshots/01-workspace.png)
+
+*Actual local application, showing the research workspace and session history.*
+
+<details>
+<summary><b>Explore the complete workflow</b></summary>
+
+| Academic discovery | Evidence review |
+| --- | --- |
+| ![Paper library and relevance scores](screenshots/05-paper-library.png) | ![Claim review with source evidence](screenshots/06-evidence-review.png) |
+| **Live workflow progress** | **Rate-limit pause and recovery** |
+| ![Research in progress](screenshots/03-live-progress.png) | ![Paused research with resume control](screenshots/10-rate-limit-pause.png) |
+| **Quick Research results** | **Deep Research results** |
+| ![Quick research completed](screenshots/04-quick-results.png) | ![Deep research completed](screenshots/11-deep-results.png) |
+| **Report export** | **Evaluation analytics** |
+| ![PDF and Word download controls](screenshots/09-report-download.png) | ![Functional and reference audit metrics](screenshots/14-analytics.png) |
+
+[View all 16 website screenshots](screenshots/README.md), including the human-approval export gate and FastAPI documentation.
+
+</details>
+
+## Documentation and example outputs
+
+| Resource | File |
+| --- | --- |
+| Technical project documentation | [PDF](docs/ScholarFlow_Technical_Documentation.pdf) · [Editable Word](docs/ScholarFlow_Technical_Documentation.docx) |
+| Quick Research sample | [GNSS human-reviewed research brief (PDF)](sample_reports/GNSS_Quick_Research_Brief.pdf) |
+| Deep Research sample | [GNSS literature review draft (PDF)](sample_reports/GNSS_Deep_Research_Draft.pdf) |
+| Visual documentation | [Architecture](docs/architecture.png) · [Retrieval benchmark](docs/retrieval_benchmark.png) |
+| Interface gallery | [Screenshots](screenshots/README.md) |
+
+The sample reports document the GNSS development case. The Deep Research sample is explicitly unverified and incomplete.
+
 ## Key features
 
 | Capability | Implementation |
@@ -38,6 +73,11 @@ The project focuses on the engineering problem of **traceability and reliability
 | Web workspace | Research history, live status, paper library, review controls, reports and evaluation analytics |
 
 ## Architecture
+
+![ScholarFlow AI system architecture](docs/architecture.png)
+
+<details>
+<summary>Detailed workflow diagram</summary>
 
 ```mermaid
 flowchart TD
@@ -63,6 +103,9 @@ flowchart TD
     S -.-> K
     K -.-> A
 ```
+
+
+</details>
 
 ## Research modes
 
@@ -96,13 +139,7 @@ flowchart TD
 | Known reference evidence hits | 2 / 8 | 7 / 8 |
 | Retrieval time (single observed run) | 7.62 s | 7.42 s |
 
-```mermaid
-xychart-beta
-    title "Known reference evidence hits (development case)"
-    x-axis ["Semantic V1", "Hybrid V2"]
-    y-axis "Hits out of 8" 0 --> 8
-    bar [2, 7]
-```
+![Semantic and hybrid retrieval benchmark](docs/retrieval_benchmark.png)
 
 The reference audit retained all four labeled supported claims and excluded both labeled unsupported claims after safeguards. One retained candidate was unlabeled and not scored. These six labeled cases are development examples, not an independent held-out benchmark. Functional test success is **not** a factual accuracy score.
 
@@ -179,6 +216,9 @@ ScholarFlow-AI/
 ├── scholarflow_web.py       # Integrated browser workspace
 ├── config.py                # Paths and environment settings
 ├── test_*.py                # Development tests and pipeline runners
+├── docs/                    # Technical documentation and diagrams
+├── screenshots/             # Actual web application demonstrations
+├── sample_reports/          # Example research outputs
 ├── requirements.txt         # Development dependency snapshot
 ├── .env.example             # Credential placeholders
 └── .gitignore
