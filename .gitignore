@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+data/
+reports/
+.pytest_cache/
+.ipynb_checkpoints/
+*_backup.py
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
